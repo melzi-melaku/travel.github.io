@@ -1,7 +1,7 @@
-/* Enizur Travel */
+/* Ras Dashn Tour & Travel */
 :root {
-  --forest: #0E4D33;
-  --forest-deep: #0A3A26;
+  --forest: #0D3B2A;
+  --forest-deep: #082A1D;
   --forest-soft: #DCE7DE;
   --cream: #F4F1E8;
   --paper: #FBFAF5;
@@ -9,11 +9,12 @@
   --muted: #5E6B63;
   --faint: #B9C2BB;
   --rule: #E2DED2;
-  --gold: #D9A441;
+  --gold: #C9A23F;
   --sand: #E6DCC6;
   --danger: #A8322B;
 
-  --serif: "Literata", Georgia, serif;
+  --serif: "Playfair Display", Georgia, serif;
+  --gold-grad: linear-gradient(135deg, #E9C766 0%, #C9A23F 55%, #9E7A26 100%);
   --sans: "DM Sans", system-ui, sans-serif;
   --wrap: 1200px;
   --gutter: 16px;
@@ -40,7 +41,7 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 .center-head { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .center-head .sub { margin-left: auto; margin-right: auto; }
 
-.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--forest); background: rgba(14,77,51,.07); padding: 5px 12px 5px 6px; border-radius: 999px; margin-bottom: 16px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--forest); background: rgba(13,59,42,.07); padding: 5px 12px 5px 6px; border-radius: 999px; margin-bottom: 16px; }
 .pill.light { color: #fff; background: rgba(255,255,255,.14); }
 
 /* Buttons: label plus a small square arrow tile, like the reference */
@@ -48,13 +49,13 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 .btn .arr { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; font-size: 15px; transition: transform .15s; }
 .btn:hover .arr { transform: translateX(2px); }
 .btn.light { background: #fff; color: var(--forest); }
-.btn.light .arr { background: var(--forest); color: #fff; }
+.btn.light .arr { background: var(--gold-grad); color: var(--forest-deep); }
 .btn.light:hover { background: var(--cream); }
 .btn.glass { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); color: #fff; backdrop-filter: blur(6px); }
 .btn.glass .arr { background: rgba(255,255,255,.2); }
 .btn.glass:hover { background: rgba(255,255,255,.2); }
 .btn.green { background: var(--forest); color: #fff; }
-.btn.green .arr { background: #fff; color: var(--forest); }
+.btn.green .arr { background: var(--gold-grad); color: var(--forest-deep); }
 .btn.green:hover { background: var(--forest-deep); }
 .btn.wide { width: 100%; justify-content: space-between; padding-left: 20px; }
 .btn:disabled { opacity: .55; cursor: wait; }
@@ -64,7 +65,7 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 .ph span { font-size: 13px; font-weight: 500; color: var(--forest); opacity: .75; }
 .ph.sand { background: var(--sand); }
 .ph.sand span { color: #8A6D33; }
-.ph.dark { background: linear-gradient(160deg, #24563F, #0A2E1E); border-radius: 0; }
+.ph.dark { background: linear-gradient(160deg, #1A4A37, #061F15); border-radius: 0; }
 .ph.dark span { color: rgba(255,255,255,.45); }
 
 /* ---------- Header ---------- */
@@ -72,8 +73,13 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 .site-header.scrolled { background: rgba(251,250,245,.96); backdrop-filter: blur(8px); color: var(--ink); box-shadow: 0 1px 0 var(--rule); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.logo-text { font: 600 24px/1 var(--serif); letter-spacing: -0.01em; display: inline-flex; align-items: baseline; gap: 6px; }
-.logo-text small { font: 500 12px var(--sans); opacity: .8; letter-spacing: .04em; text-transform: uppercase; }
+.logo-text { font: 700 23px/1 var(--serif); letter-spacing: -0.01em; display: inline-flex; flex-direction: column; gap: 3px; color: #E2BE5C; }
+.logo-text em { font-style: normal; white-space: nowrap; }
+.logo-text i { font-weight: 500; }
+.scrolled .logo-text { color: var(--forest); }
+.scrolled .logo-text i { color: #9E7A26; }
+.logo-text small { font: 500 10px var(--sans); opacity: .85; letter-spacing: .22em; text-transform: uppercase; color: #fff; }
+.scrolled .logo-text small { color: var(--ink); }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
 .nav a { display: block; padding: 8px 12px; text-decoration: none; font-size: 15px; border-radius: 6px; opacity: .9; }
 .nav a:hover { opacity: 1; background: rgba(255,255,255,.12); }
@@ -86,7 +92,7 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: min(100vh, 860px); padding: 0; color: #fff; display: flex; }
-.hero-bg { position: absolute; inset: 0; border-radius: 0; background: linear-gradient(115deg, #2E4B3B 0%, #5B6E58 45%, #8C8A70 100%); }
+.hero-bg { position: absolute; inset: 0; border-radius: 0; background: radial-gradient(120% 90% at 80% 20%, #14523A 0%, #0D3B2A 45%, #072116 100%); }
 .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,30,20,.65) 0%, rgba(10,30,20,.25) 55%, rgba(10,30,20,.1) 100%); }
 .hero-bg span { position: absolute; right: 24px; top: 96px; color: rgba(255,255,255,.55); z-index: 1; }
 .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding-top: 150px; padding-bottom: 40px; width: 100%; }
@@ -140,7 +146,7 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 .chip[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
 .tour-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .tour { background: #fff; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--rule); transition: transform .2s, box-shadow .2s; }
-.tour:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(14,77,51,.1); }
+.tour:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(13,59,42,.1); }
 .tour .ph { border-radius: 0; aspect-ratio: 4 / 3; position: relative; }
 .tour .tag { position: absolute; left: 10px; top: 10px; background: #fff; color: var(--forest); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; opacity: 1; }
 .tour-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -260,7 +266,7 @@ textarea { min-height: 88px; resize: vertical; }
 .club .done .tick { background: rgba(255,255,255,.15); color: #fff; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--forest-deep); color: rgba(255,255,255,.78); padding: 64px 0 24px; font-size: 14px; }
+.site-footer { background: var(--forest-deep); border-top: 3px solid var(--gold); color: rgba(255,255,255,.78); padding: 64px 0 24px; font-size: 14px; }
 .foot-top { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.12); }
 .logo.light { color: #fff; }
 .foot-brand p { margin-top: 14px; max-width: 36ch; }
@@ -316,3 +322,6 @@ textarea { min-height: 88px; resize: vertical; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Ras Dashn gold accents */
+.site-footer h3 { color: #E2BE5C; }

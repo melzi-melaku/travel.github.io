@@ -1,11 +1,11 @@
-/* Enizur Travel — static version: no server needed.
+/* Ras Dashn Tour & Travel — static version: no server needed.
    Tours, prices and club plans are below. Booking, club and newsletter forms open the
    visitor's email app with the request filled in, addressed to CONTACT_EMAIL. */
 (function () {
   'use strict';
 
   // ---------- Edit these to change the offer ----------
-  const CONTACT_EMAIL = 'hello@example.com';
+  const CONTACT_EMAIL = 'nahomhome@gmail.com';
   // weekday: 0 = Sunday … 6 = Saturday. Each tour departs weekly on that day.
   const TOURS = [
     { id: 'lalibela', name: 'Lalibela rock-hewn churches', category: 'History', days: 3, price: 28500, weekday: 5, seats: 14,
@@ -188,7 +188,7 @@
     e.preventDefault();
     const f = e.target, input = $('input', f), email = input.value.trim();
     if (!EMAIL.test(email)) { formMsg(f, 'Enter a valid email address, for example name@example.com.', false); input.focus(); return; }
-    sendEmail('Newsletter sign-up', ['Please add me to the Enizur Travel newsletter.', '', 'Email: ' + email]);
+    sendEmail('Newsletter sign-up', ['Please add me to the Ras Dashn Tour & Travel newsletter.', '', 'Email: ' + email]);
     formMsg(f, 'Your email app should open. Press send to subscribe.', true);
     input.value = '';
   });
