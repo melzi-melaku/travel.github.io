@@ -316,6 +316,7 @@ table.data select { width: auto; padding: 5px 8px; font-size: 13px; }
   .admin-stats { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 760px) {
+  :root { --gutter: 22px; } /* a little more room at the screen edges on phones */
   .masthead .wrap { grid-template-columns: auto auto; min-height: 64px; }
   .search-box { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; max-width: none; padding-bottom: 12px; }
   .mast-right .btn { display: none; }
