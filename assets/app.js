@@ -209,7 +209,7 @@
       <a class="skip" href="#main">Skip to content</a>
       <div class="utility"><div class="wrap">
         ${AM ? `<p translate="no">አዲስ አበባ፣ <b>${now.toLocaleDateString(LOC, { weekday: 'long' })}፣ ${ethiopianDate(now)}</b> (${now.toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' })})</p>`
-          : `<p>Addis Ababa, <b>${now.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</b>, ${ethiopianDate(now)}</p>`}
+          : `<p>Addis Ababa, <b><span class="date-long">${now.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span><span class="date-short">${now.toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span></b>, ${ethiopianDate(now)}</p>`}
         <div class="util-right"><nav aria-label="Quick links"><a href="subscribe.html">Subscribe</a><a href="business.html">Add your business</a><a href="#contact">Contact</a></nav>
           <button type="button" class="lang-btn" translate="no" data-lang="${AM ? 'en' : 'am'}" lang="${AM ? 'en' : 'am'}">${AM ? 'English' : 'አማርኛ'}</button></div>
       </div></div>

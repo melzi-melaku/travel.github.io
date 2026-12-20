@@ -62,6 +62,8 @@ h3 { font-size: 20px; font-weight: 600; }
 .utility { background: var(--ink); color: #C9DAD7; font-size: 13px; }
 .utility .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 36px; flex-wrap: wrap; }
 .utility b { color: #fff; font-weight: 600; }
+.utility .date-short { display: none; } /* phones show "Sun, 20 Dec 2026" so the top bar fits on one line */
+@media (max-width: 760px) { .utility .date-long { display: none; } .utility .date-short { display: inline; } }
 .utility nav { display: flex; gap: 16px; }
 .utility a { text-decoration: none; }
 .util-right { display: flex; align-items: center; gap: 16px; }
@@ -79,6 +81,18 @@ html[lang="am"] h1, html[lang="am"] h2, html[lang="am"] h3 { line-height: 1.3; }
 .logo .word em { font-style: normal; color: var(--teal); }
 .logo.light .word { color: #fff; }
 .logo.light .word em { color: var(--glow); }
+.logo .word { white-space: nowrap; } /* "Search Sphere Addis" always on one line */
+/* Phones: a smaller logo beside the name, so "Search Sphere Addis" fits on one line */
+@media (max-width: 760px) {
+  .masthead .logo { gap: 8px; }
+  .masthead .logo img { width: 30px; height: 30px; }
+  .masthead .logo .word { font-size: 21px; }
+}
+@media (max-width: 360px) {
+  .masthead .logo { gap: 6px; }
+  .masthead .logo img { width: 24px; height: 24px; }
+  .masthead .logo .word { font-size: 20px; }
+}
 .search-box { position: relative; max-width: 560px; width: 100%; justify-self: center; }
 .search-box form { display: flex; }
 .search-box input { flex: 1; font: 16px var(--sans); padding: 11px 14px; border: 1.5px solid var(--line); border-right: 0; border-radius: 6px 0 0 6px; background: var(--paper); min-width: 0; }
@@ -118,7 +132,7 @@ html[lang="am"] h1, html[lang="am"] h2, html[lang="am"] h3 { line-height: 1.3; }
 @keyframes tick { to { transform: translateX(-50%); } }
 
 /* ---------- Page layout ---------- */
-.page { padding: 32px 0 72px; }
+.page { padding-top: 32px; padding-bottom: 72px; } /* top and bottom only, so .wrap keeps its side padding */
 .page-head { padding: 36px 0 28px; border-bottom: 1px solid var(--line); margin-bottom: 28px; background: var(--white); }
 .page-head p { color: var(--muted); max-width: 64ch; margin-top: 8px; }
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
@@ -316,7 +330,6 @@ table.data select { width: auto; padding: 5px 8px; font-size: 13px; }
   .admin-stats { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 760px) {
-  :root { --gutter: 22px; } /* a little more room at the screen edges on phones */
   .masthead .wrap { grid-template-columns: auto auto; min-height: 64px; }
   .search-box { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; max-width: none; padding-bottom: 12px; }
   .mast-right .btn { display: none; }
